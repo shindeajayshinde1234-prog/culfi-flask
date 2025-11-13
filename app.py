@@ -178,6 +178,25 @@ def cart_data():
     return jsonify({"items": items, "count": count, "total": total})
 
 
+
+# ✅ Auto-create database when app starts
+with app.app_context():
+    from models import Product
+    db.create_all()
+    if not Product.query.first():
+        sample_products = [
+            Product(name="Triple Rice", category="Non_Veg", price=120, image="TripleRice.jpg", description="TripleRice"),
+            Product(name="Veg FriedRice", category="Veg", price=120, image="VegFriedRice.jpg", description="Classic vanilla delight"),
+            Product(name="Gobi Manchurian", category="Veg", price=90, image="Manchurian.jpg", description="Traditional malai kulfi"),
+            Product(name="img", category="Non_Veg", price=50, image="img.jpg", description="Premium dry fruit taste"),
+            Product(name="Dry Fruit Sundae", category="Sundaes", price=180, image="dryfruit_sundae.jpg", description="Loaded with nuts & cream")
+        ]
+        db.session.add_all(sample_products)
+        db.session.commit()
+        print("✅ Database initialized with demo products (Render auto-init)")
+
+
+
 # --------------------- RUN APP ---------------------
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)
