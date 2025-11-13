@@ -1,0 +1,12 @@
+body {
+  background-color: #fafafa;
+}
+
+.card img {
+  height: 150px;
+  object-fit: cover;
+}
+
+.nav-tabs .nav-link {
+  font-weight: bold;
+}

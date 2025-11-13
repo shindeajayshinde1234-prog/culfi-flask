@@ -1,0 +1,48 @@
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="saveOrderForm" action="{{ url_for('save_order') }}" method="post">
+        <div class="modal-header">
+          <h5 class="modal-title">Your Cart</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <table class="table" id="cartTable">
+            <thead>
+              <tr><th>Name</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="d-flex justify-content-between align-items-center">
+           <div class="form-floating" style="width:300px;">
+  <input type="text"
+         name="customer"
+         class="form-control"
+         id="customerInput"
+         placeholder="Customer Name/Mobile"
+         required
+         pattern=".*\S.*"
+         title="Please enter a valid name (cannot be empty or spaces only)">
+  <label for="customerInput">Customer Name/Mobile</label>
+</div>
+
+
+<div class="form-floating" style="width:200px;">
+    <input type="tel" name="mobile" class="form-control" id="mobileInput"
+           placeholder="Mobile Number"
+           pattern="[0-9]{10}" maxlength="10" required>
+    <label for="mobileInput">Mobile No</label>
+  </div>
+
+
+            <h5 id="grandTotal">Grand Total: ₹0.00</h5>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="clearCartBtn" class="btn btn-danger">Clear</button>
+          <button type="submit" class="btn btn-success">Save & Print</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

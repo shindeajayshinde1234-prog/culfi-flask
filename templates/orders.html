@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Recent Orders</h4>
+<table class="table">
+  <thead><tr><th>#</th><th>Customer</th><th>Date</th><th>Total</th><th>Receipt</th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.customer or '-' }}</td>
+      <td>{{ o.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+      <td>₹{{ "%.2f"|format(o.total) }}</td>
+      <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('receipt', order_id=o.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
